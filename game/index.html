@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kopi Kartu — Warung Card Duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="steam s1"></span><span class="steam s2"></span><span class="mug"></span></div>
+      <div>
+        <h1>Kopi Kartu</h1>
+        <p id="round-label">Round 1 of 3 · Dawn Rush</p>
+      </div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+      <div class="stat"><span>Combo</span><strong id="combo">×1</strong></div>
+      <div class="stat"><span>Deck</span><strong id="deck-count">10</strong></div>
+      <button id="sound-btn" type="button">Sound on</button>
+      <button id="restart-btn" type="button">Restart</button>
+    </div>
+  </header>
+
+  <section id="stage">
+    <aside id="player-panel" class="panel">
+      <div id="player-art" class="portrait"></div>
+      <h2>You · The Stall Keeper</h2>
+      <div class="bar hp"><i id="player-hp-fill"></i><b id="player-hp-text">42 / 42</b></div>
+      <div class="chips">
+        <span class="chip block-chip" id="player-block">Apron 0</span>
+        <span class="chip" id="player-strength">Caffeine +0</span>
+      </div>
+      <div class="energy-row">
+        <span class="energy-label">Energy</span>
+        <div id="energy-pips" aria-label="Energy"></div>
+      </div>
+      <div class="piles">
+        <div class="pile"><strong id="draw-count">5</strong><span>draw</span></div>
+        <div class="pile"><strong id="discard-count">0</strong><span>discard</span></div>
+        <div class="pile"><strong id="exhaust-count">0</strong><span>spent</span></div>
+      </div>
+      <p class="hint">Click a card to play it. Keys 1–7 play cards, Space ends the turn.</p>
+    </aside>
+
+    <div id="rival-zone">
+      <div id="intent" class="intent"><span id="intent-icon"></span><div><strong id="intent-title">Next move</strong><p id="intent-text">—</p></div></div>
+      <div id="rival-art" class="rival-art"></div>
+      <div id="rival-card" class="panel">
+        <div>
+          <h2 id="rival-name">Pak Haji, First Regular</h2>
+          <p id="rival-flavour">Wants it strong, sweet, and exactly like 1987.</p>
+        </div>
+        <div class="bar rival-hp"><i id="rival-hp-fill"></i><b id="rival-hp-text">34 / 34</b></div>
+        <div class="chips" id="rival-chips"></div>
+      </div>
+      <div id="floaters" aria-hidden="true"></div>
+    </div>
+
+    <aside id="ticket" class="panel">
+      <h2>Order ticket</h2>
+      <ol id="log"></ol>
+      <h2 class="ladder-title">Tonight's regulars</h2>
+      <ol id="ladder"></ol>
+      <div class="ticket-foot">
+        <span>Win the round</span><strong>Empty the patience bar</strong>
+        <span>Between rounds</span><strong>Draft 1 of 3 cards</strong>
+      </div>
+    </aside>
+  </section>
+
+  <section id="hand-zone">
+    <div id="hand" aria-label="Your hand"></div>
+    <button id="end-turn" type="button">End turn<span id="end-turn-sub">rival moves next</span></button>
+  </section>
+
+  <div id="overlay" hidden>
+    <div class="overlay-card">
+      <p class="overlay-kicker" id="overlay-kicker">Warung card duel</p>
+      <h2 id="overlay-title">Kopi Kartu</h2>
+      <p id="overlay-text"></p>
+      <div id="overlay-choices"></div>
+      <button id="overlay-main" type="button">Open the stall</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
